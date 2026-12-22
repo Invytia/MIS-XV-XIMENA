@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV Años - Ximena</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Pinyon+Script&family=Montserrat:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1F4E9A;--texto:#173766;--suave:#546A8F;--plata:#B9C6D8;--rosa:#F8D5E2;--celeste:#DCEEFB;--ease:cubic-bezier(.25,1,.5,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;color:var(--texto);background:var(--celeste) url('assets/fondo.jpg') center/cover fixed;overflow-x:hidden}
+.script{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(70px,20vw,100px);color:var(--azul);line-height:1.15;text-shadow:0 0 20px #fff}
+.tag{font-family:'Cinzel',serif;font-size:14px;letter-spacing:4px;line-height:1.6;text-transform:uppercase;color:var(--suave);margin-bottom:18px}
+.data{font-family:'Cormorant Garamond',serif;font-size:31px;line-height:1.3}
+.big{font-size:40px;color:var(--azul)}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.6;max-width:600px;padding:0 12px;margin-top:18px}
+.small{font-size:14px;color:var(--suave);line-height:1.7;margin:8px 0;max-width:420px}
+
+#envelope-screen{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(rgba(220,238,251,.7),rgba(253,236,243,.7)),var(--celeste) url('assets/fondo.jpg') center/cover;transition:opacity 1.2s,visibility 1.2s;text-align:center}
+#envelope-screen.out{opacity:0;visibility:hidden}
+.envelope{position:relative;width:300px;height:200px;margin-top:45px;border:0;cursor:pointer;background:#fff;box-shadow:0 15px 35px rgba(70,100,150,.3)}
+.envelope::before{content:'';position:absolute;top:0;left:0;border:100px solid transparent;border-width:100px 150px;border-left-color:#EAF4FD;border-right-color:#DCEBF9;border-bottom-color:#E3F0FC}
+.flap{position:absolute;top:0;left:0;border-left:150px solid transparent;border-right:150px solid transparent;border-top:112px solid var(--rosa);transform-origin:top;transition:transform .9s var(--ease);z-index:2}
+.seal{position:absolute;top:88px;left:126px;width:48px;height:48px;border-radius:50%;background:var(--azul);color:#fff;font:30px/48px 'Pinyon Script',cursive;z-index:3;transition:opacity .4s}
+.open .flap{transform:rotateX(180deg)}
+.open .seal{opacity:0}
+
+#main{display:none;text-align:center}
+.active #main{display:block}
+section{display:flex;flex-direction:column;align-items:center;padding:90px 18px;background:rgba(220,238,251,.88)}
+section:nth-of-type(even){background:rgba(253,236,243,.88)}
+.anim{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.anim.in{opacity:1;transform:none}
+.line{width:90px;height:1px;background:linear-gradient(to right,transparent,var(--azul),transparent);margin:45px auto}
+.photo{width:100%;max-width:420px;margin:45px auto 0;padding:10px;background:#fff;border:1px solid var(--plata);border-radius:10px;box-shadow:0 20px 45px rgba(70,100,150,.25)}
+.photo img{display:block;width:100%;border-radius:6px}
+.card{width:100%;max-width:360px;margin:35px auto 0;padding:28px 18px;background:rgba(255,255,255,.85);border:1px solid var(--plata);border-radius:14px;box-shadow:0 15px 40px rgba(70,100,150,.2)}
+.countdown{display:flex;gap:10px;margin-top:35px}
+.countdown div{min-width:68px;padding:13px 4px;background:#fff;border:1px solid var(--plata);border-radius:12px}
+.countdown span{display:block;font:600 25px 'Cinzel',serif;color:var(--azul)}
+.countdown small{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--suave)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:20px;font:19px 'Cormorant Garamond',serif}
+.cal>*{aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.cal b{font:500 12px 'Montserrat',sans-serif;color:var(--azul)}
+.cal .on{background:var(--azul);color:#fff;border-radius:50%;box-shadow:0 0 18px rgba(31,78,154,.5)}
+.btn{display:inline-block;margin-top:28px;padding:16px 30px;border:0;border-radius:30px;background:var(--azul);color:#fff;font:500 12px 'Montserrat',sans-serif;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 10px 25px rgba(31,78,154,.35)}
+.map{width:100%;max-width:550px;height:300px;margin-top:22px;border:1px solid var(--plata);border-radius:10px}
+.itin{list-style:none;width:100%;max-width:360px}
+.itin li{display:flex;justify-content:space-between;padding:18px 6px;border-bottom:1px solid var(--plata);font:25px 'Cormorant Garamond',serif}
+.itin b{font:500 17px/30px 'Cinzel',serif;color:var(--azul)}
+.field{display:block;width:100%;max-width:400px;margin-top:16px;padding:17px;border:1px solid var(--plata);border-radius:8px;background:#fff;color:var(--texto);font:15px 'Montserrat',sans-serif;text-align:center;text-align-last:center}
+textarea.field{min-height:100px;resize:vertical}
+
+#music-btn{position:fixed;right:24px;bottom:24px;z-index:900;width:50px;height:50px;border-radius:50%;border:0;background:var(--azul);color:#fff;font-size:20px;cursor:pointer;display:none}
+.active #music-btn{display:block}
+.spark{position:fixed;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #F3B6CC;pointer-events:none;z-index:5;animation:rise linear infinite;opacity:0}
+@keyframes rise{20%,80%{opacity:.9}to{transform:translate(70px,-105vh)}}
+@media(prefers-reduced-motion:reduce){.spark{display:none}.anim{transition:none}}
+
+/* Marca de agua XV */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:'XV';position:absolute;z-index:-1;top:30px;left:50%;transform:translateX(-50%);font:600 min(56vw,360px)/1 'Cinzel',serif;color:rgba(31,78,154,.14);white-space:nowrap}
+
+.hero .photo{margin-top:max(45px,calc(min(56vw,360px) - 190px))}
+
+/* Título con brillo plateado */
+.script{background:linear-gradient(100deg,#1F4E9A 35%,#9DB7E0 50%,#1F4E9A 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 8px #fff);padding:0 16px;animation:brillo 5s linear infinite}
+@keyframes brillo{from{background-position:150% 0}to{background-position:-100% 0}}
+
+/* Entradas */
+.anim.tag:not(.in){transform:translateY(-25px);letter-spacing:12px}
+.anim.tag{transition:all 1.2s var(--ease)}
+.anim.data:not(.in){transform:scale(.8);filter:blur(10px)}
+.anim.data,.anim.photo,.anim.card{transition:opacity 1.3s var(--ease),transform 1.3s var(--ease),filter 1.3s}
+.anim.photo:not(.in){transform:perspective(900px) rotateX(35deg) translateY(90px) scale(.85);filter:blur(8px)}
+.anim.card:not(.in){transform:perspective(900px) rotateY(-70deg)}
+.itin li:nth-child(odd):not(.in){transform:translateX(-90px)}
+.itin li:nth-child(even):not(.in){transform:translateX(90px)}
+.anim.btn.in{animation:latido 2.4s 1.5s infinite}
+@keyframes latido{50%{box-shadow:0 0 0 10px rgba(31,78,154,0),0 10px 30px rgba(31,78,154,.6)}}
+
+/* Destello sobre las fotos */
+.photo{position:relative;overflow:hidden}
+.photo::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);pointer-events:none}
+.photo.in::after{animation:destello 1.6s .8s ease-out}
+@keyframes destello{to{left:140%}}
+
+/* Iconos del itinerario */
+.itin li{align-items:center;gap:16px;text-align:left}
+.itin li span{flex:1}
+.itin i{display:flex;width:54px;height:54px;border-radius:50%;background:#fff;border:1px solid var(--plata);box-shadow:0 0 18px rgba(31,78,154,.25);align-items:center;justify-content:center}
+.itin svg{width:30px;height:30px;fill:none;stroke:var(--azul);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* Pétalos y chispas */
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#fff,#F3B6CC);z-index:5;pointer-events:none;animation:caer linear infinite;opacity:.8}
+@keyframes caer{to{transform:translate(-90px,108vh) rotate(540deg)}}
+.chispa{position:fixed;z-index:1100;pointer-events:none;color:#fff;text-shadow:0 0 8px #1F4E9A,0 0 14px #F3B6CC;animation:explota 1.1s var(--ease) forwards}
+@keyframes explota{to{transform:translate(var(--x),var(--y)) rotate(180deg) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.petal,.chispa{display:none}.anim:not(.in){transform:none;filter:none}.script,.anim.btn.in,.photo.in::after{animation:none}}
+</style>
+</head>
+<body>
+
+<audio id="music" src="assets/song.mp3" loop></audio>
+<button id="music-btn" aria-label="Controlar música">❚❚</button>
+
+<div id="envelope-screen">
+  <div class="tag">Mis XV Años</div>
+  <h1 class="script">Ximena</h1>
+  <button class="envelope" aria-label="Abrir invitación"><span class="flap"></span><span class="seal">X</span></button>
+  <div class="tag" style="margin-top:40px;font-size:11px">Toca el sobre para abrir</div>
+</div>
+
+<main id="main">
+<section class="hero">
+  <div class="anim tag">Mis XV Años</div>
+  <h1 class="anim script">Ximena</h1>
+  <div class="anim photo"><img src="assets/1.jpg" alt="Ximena" onerror="this.parentNode.remove()"></div>
+</section>
+
+<section>
+  <div class="anim tag">Con el amor y bendición de mis padres</div>
+  <div class="anim data">Juan Carlos Ruiz Rodriguez<br>&amp;<br>Dora Elia Muñoz Chavez</div>
+  <div class="anim photo"><img src="assets/2.jpg" alt="Padres" onerror="this.parentNode.remove()"></div>
+  <div class="line"></div>
+  <div class="anim tag">Y mis padrinos</div>
+  <div class="anim data">Aron Hernan Hernandez<br>&amp;<br>Claudia Patricia Perez Zapata</div>
+  <div class="anim photo"><img src="assets/3.jpg" alt="Padrinos" onerror="this.parentNode.remove()"></div>
+</section>
+
+<section>
+  <div class="anim tag">Acompáñame el</div>
+  <div class="anim data big">Viernes 5 de Febrero</div>
+  <div class="anim data">2027</div>
+  <div class="anim countdown">
+    <div><span id="d">00</span><small>Días</small></div>
+    <div><span id="h">00</span><small>Hrs</small></div>
+    <div><span id="m">00</span><small>Min</small></div>
+    <div><span id="s">00</span><small>Seg</small></div>
+  </div>
+  <div class="anim card">
+    <div class="tag">Febrero 2027</div>
+    <div class="cal" id="cal"><b>D</b><b>L</b><b>M</b><b>M</b><b>J</b><b>V</b><b>S</b><span></span></div>
+  </div>
+  <a class="anim btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+de+Ximena&dates=20270206T000000Z/20270206T080000Z&details=Misa+6%3A00+p.m.+en+Parroquia+San+Jorge+M%C3%A1rtir.+Recepci%C3%B3n+8%3A00+p.m.+en+La+Fontana+Eventos&location=Parroquia+San+Jorge+M%C3%A1rtir%2C+San+Nicol%C3%A1s+de+los+Garza">Agendar evento</a>
+  <div class="anim photo"><img src="assets/4.jpg" alt="Ximena" onerror="this.parentNode.remove()"></div>
+</section>
+
+<section>
+  <div class="anim photo" style="margin:0 0 55px"><img src="assets/5.jpg" alt="Ximena" onerror="this.parentNode.remove()"></div>
+  <div class="anim tag">Ceremonia religiosa</div>
+  <div class="anim data">Parroquia San Jorge Mártir</div>
+  <div class="anim small">Av. Las Puentes 801, San Nicolás de los Garza, N.L.<br>6:00 p.m.</div>
+  <iframe class="map" title="Mapa de la parroquia" loading="lazy" src="https://maps.google.com/maps?q=Parroquia+San+Jorge+Martir,+Av.+Las+Puentes+801,+San+Nicolas+de+los+Garza&z=16&hl=es&output=embed"></iframe>
+  <a class="anim btn" target="_blank" href="https://maps.app.goo.gl/37JpUwEvjaatDkSw6?g_st=ic">Abrir en Google Maps</a>
+  <div class="line"></div>
+  <div class="anim tag">Recepción</div>
+  <div class="anim data">La Fontana Eventos</div>
+  <div class="anim small">República Mexicana 711, San Nicolás de los Garza, N.L.<br>8:00 p.m.</div>
+  <iframe class="map" title="Mapa de la recepción" loading="lazy" src="https://maps.google.com/maps?q=La+Fontana+Events,+Republica+Mexicana+711,+San+Nicolas+de+los+Garza&z=16&hl=es&output=embed"></iframe>
+  <a class="anim btn" target="_blank" href="https://maps.app.goo.gl/efm4hjLaydbCAfYn6?g_st=ic">Abrir en Google Maps</a>
+  <div class="anim photo"><img src="assets/6.jpg" alt="Ximena" onerror="this.parentNode.remove()"></div>
+</section>
+
+<section>
+  <div class="anim tag">Itinerario</div>
+  <ul class="itin">
+    <li class="anim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M9.5 4.5h5M12 8l-5 4v9h10v-9zM7 14l-4 3v4h4M17 14l4 3v4h-4M10 21v-4a2 2 0 0 1 4 0v4"/></svg></i><span>Misa</span><b>6:00 p.m.</b></li>
+    <li class="anim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h7l-1 6a2.5 2.5 0 0 1-5 0zM7.5 11.5V20M5 20h5M13 3h7l-1 6a2.5 2.5 0 0 1-5 0zM16.5 11.5V20M14 20h5"/></svg></i><span>Recepción</span><b>8:00 p.m.</b></li>
+    <li class="anim"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4M4 21h16"/></svg></i><span>Cena</span><b>9:00 p.m.</b></li>
+  </ul>
+</section>
+
+<section>
+  <div class="anim tag">Código de vestimenta</div>
+  <div class="anim data big">Formal</div>
+  <p class="anim serif"><strong>Jóvenes:</strong> all black.<br>Por favor evita los colores <strong>azul claro, rosa y plata</strong>.</p>
+  <div class="anim photo"><img src="assets/7.jpg" alt="Ximena" onerror="this.parentNode.remove()"></div>
+</section>
+
+<section>
+  <div class="anim tag">Mesa de regalos</div>
+  <div class="anim data big">Lluvia de Sobres</div>
+  <p class="anim serif">El regalo más hermoso es tu presencia. Si deseas tener un detalle conmigo, habrá lluvia de sobres en la recepción.</p>
+  <div class="anim photo"><img src="assets/8.jpg" alt="Ximena" onerror="this.parentNode.remove()"></div>
+</section>
+
+<section>
+  <p class="anim serif card" style="max-width:520px;font-size:24px">“Hay momentos en la vida que se guardan para siempre en el corazón, y este es uno de ellos. Gracias a mis padres por su esfuerzo, paciencia y por hacer posible esta celebración, y gracias a ti por ser parte de mi vida.<br><br>Te espero con mucha ilusión para brindar y celebrar juntos mis XV años.”</p>
+  <div class="anim photo"><img src="assets/9.jpg" alt="Ximena" onerror="this.parentNode.remove()"></div>
+  <div class="anim photo"><img src="assets/10.jpg" alt="Ximena" onerror="this.parentNode.remove()"></div>
+</section>
+
+<section id="galeria" style="display:none">
+  <div class="anim tag">Galería en vivo</div>
+  <p class="anim serif">Comparte las fotos y videos que tomes esta noche en nuestro álbum digital.</p>
+  <a id="album" class="anim btn" target="_blank">Subir mis fotos</a>
+</section>
+
+<section>
+  <div id="pase" class="card" style="display:none;margin:0 0 60px">
+    <div class="tag">Tu pase</div>
+    <div id="pase-nombre" class="data"></div>
+    <div id="pase-num" class="script"></div>
+    <div class="small">Lugares reservados. Muestra esta pantalla al llegar a la recepción.</div>
+  </div>
+  <div class="anim tag">Confirmar asistencia</div>
+  <input id="nombre" class="field" placeholder="Tu nombre y apellido">
+  <select id="estado" class="field">
+    <option value="" disabled selected>¿Nos acompañarás?</option>
+    <option value="si">Con gusto asistiré</option>
+    <option value="no">No me será posible asistir</option>
+  </select>
+  <select id="personas" class="field" style="display:none"></select>
+  <button id="rsvp" class="btn">Confirmar por WhatsApp</button>
+  <div class="line"></div>
+  <div class="anim tag">Muro de los deseos</div>
+  <input id="de" class="field" placeholder="De parte de...">
+  <textarea id="deseo" class="field" placeholder="Escribe aquí tu mensaje..."></textarea>
+  <button id="enviar" class="btn">Enviar mensaje</button>
+</section>
+</main>
+
+<script>
+const TELEFONO = "528137690040";
+const LINK_ALBUM = "https://drive.google.com/drive/folders/1bCLuZQ2ltm1M1D3oTW1f8xhTALQclFr0?usp=sharing";
+const INVITADOS = {}; // ej. {"1":{nombre:"Fam. López",pases:5}}
+const $ = id => document.getElementById(id);
+
+// Calendario
+for (let i = 1; i <= 28; i++) $('cal').insertAdjacentHTML('beforeend', `<span class="${i === 5 ? 'on' : ''}">${i}</span>`);
+
+if (LINK_ALBUM) { $('galeria').style.display = ''; $('album').href = LINK_ALBUM; }
+
+// Música y sobre
+const music = $('music'), mbtn = $('music-btn');
+music.onplay = () => mbtn.textContent = '❚❚';
+music.onpause = () => mbtn.textContent = '▶';
+const play = () => music.play().catch(() => mbtn.textContent = '▶');
+mbtn.onclick = () => music.paused ? play() : music.pause();
+
+const sobre = document.querySelector('.envelope');
+sobre.onclick = () => {
+  sobre.onclick = null;
+  sobre.classList.add('open');
+  play();
+  setTimeout(() => {
+    $('envelope-screen').classList.add('out');
+    document.body.classList.add('active');
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement('i');
+      s.className = 'spark';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = 10 + Math.random() * 14 + 's';
+      s.style.animationDelay = Math.random() * 10 + 's';
+      document.body.appendChild(s);
+    }
+  }, 1000);
+};
+
+// Efectos especiales
+function chispas(x, y, n, radio) {
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('i');
+    c.className = 'chispa';
+    c.textContent = '✦';
+    const a = Math.random() * 6.28, r = radio * (0.3 + Math.random());
+    c.style.cssText = `left:${x}px;top:${y}px;font-size:${8 + Math.random() * 16}px;--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 1200);
+  }
+}
+sobre.addEventListener('click', () => chispas(innerWidth / 2, innerHeight / 2, 45, 220), { once: true });
+document.addEventListener('click', e => { if (document.body.classList.contains('active') && e.clientX) chispas(e.clientX, e.clientY, 7, 50); });
+for (let i = 0; i < 16; i++) {
+  const p = document.createElement('i');
+  p.className = 'petal';
+  p.style.cssText = `left:${Math.random() * 110}vw;animation-duration:${9 + Math.random() * 10}s;animation-delay:${Math.random() * 10}s`;
+  $('main').appendChild(p);
+}
+// Entrada escalonada dentro de cada sección
+document.querySelectorAll('section').forEach(s => s.querySelectorAll('.anim:not(.btn)').forEach((el, i) => el.style.transitionDelay = (i % 4) * 0.18 + 's'));
+
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+}), { threshold: 0.15 });
+document.querySelectorAll('.anim').forEach(el => obs.observe(el));
+
+// Cuenta atrás (misa, hora de Monterrey)
+const meta = new Date('2027-02-05T18:00:00-06:00');
+function contar() {
+  const t = Math.max(0, meta - Date.now()) / 1000;
+  const v = { d: t / 86400, h: t / 3600 % 24, m: t / 60 % 60, s: t % 60 };
+  for (const k in v) $(k).textContent = String(Math.floor(v[k])).padStart(2, '0');
+}
+contar(); setInterval(contar, 1000);
+
+// Pases: ?p=4&n=Familia López
+const q = new URLSearchParams(location.search);
+const inv = INVITADOS[q.get('id')];
+const pases = inv ? inv.pases : parseInt(q.get('p') || q.get('pases')) || 10;
+const nombre = inv ? inv.nombre : q.get('n');
+if (nombre) {
+  $('nombre').value = nombre;
+  $('nombre').readOnly = true;
+  $('pase-nombre').textContent = nombre;
+  $('pase-num').textContent = pases;
+  $('pase').style.display = 'block';
+}
+
+$('estado').onchange = e => {
+  const si = e.target.value === 'si';
+  $('personas').style.display = si ? 'block' : 'none';
+  $('personas').innerHTML = '<option value="" disabled selected>¿Cuántas personas asisten?</option>' +
+    Array.from({ length: pases }, (_, i) => `<option value="${i + 1}">${i + 1} persona${i ? 's' : ''}</option>`).join('');
+};
+
+const whats = texto => window.open(`https://wa.me/${TELEFONO}?text=${encodeURIComponent(texto)}`, '_blank');
+
+$('rsvp').onclick = () => {
+  const n = $('nombre').value.trim(), e = $('estado').value, p = $('personas').value;
+  if (!n || !e) return alert('Escribe tu nombre y selecciona si asistirás.');
+  if (e === 'si' && !p) return alert('Indica cuántas personas asistirán.');
+  whats(e === 'si'
+    ? `¡Hola! Soy ${n}. Confirmo con gusto mi asistencia a los XV de Ximena. Seremos ${p} persona(s).`
+    : `¡Hola! Soy ${n}. Lamentablemente no podré asistir a los XV de Ximena. Gracias por la invitación.`);
+};
+
+$('enviar').onclick = () => {
+  const n = $('de').value.trim(), m = $('deseo').value.trim();
+  if (!n || !m) return alert('Escribe tu nombre y tu mensaje.');
+  whats(`Hola Ximena, soy ${n}. Te envío este mensaje con mucho cariño:\n\n"${m}"`);
+};
+</script>
+</body>
+</html>
